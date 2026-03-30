@@ -1,0 +1,228 @@
+:root {
+    /* 马卡龙配色方案 */
+    --bg-color: #fdf6f6;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --primary-color: #ffb7b2; /* 马卡龙粉 */
+    --secondary-color: #b5ead7; /* 马卡龙绿 */
+    --accent-color: #ffdac1; /* 马卡龙橘 */
+    --text-color: #6d6d6d;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+    /* 调整为更清新的渐变 */
+    background: linear-gradient(135deg, #fff5f5 0%, #f0f4ff 50%, #f5fff8 100%);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 遮罩层与卡片样式 */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 245, 245, 0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    display: none;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 2rem;
+    box-shadow: var(--shadow);
+    border: var(--glass-border);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #ff9aa2;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    color: #ff9aa2;
+    margin-bottom: 1.5rem;
+}
+
+p {
+    margin-bottom: 2rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+input {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 2px solid #ffdac1;
+    background: white;
+    margin-bottom: 1.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #ffb7b2;
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 1rem;
+    border: none;
+    background-color: #ffb7b2;
+    color: white;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 183, 178, 0.4);
+}
+
+button:hover {
+    background-color: #ff9aa2;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 154, 162, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.button-group button:last-child {
+    background-color: #b5ead7;
+    box-shadow: 0 4px 15px rgba(181, 234, 215, 0.4);
+}
+
+.button-group button:last-child:hover {
+    background-color: #98fb98;
+}
+
+/* 游戏容器 */
+.game-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: white;
+    border-radius: 2rem;
+    box-shadow: var(--shadow);
+    margin: 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    color: #ff9aa2;
+}
+
+#game-canvas {
+    flex: 1;
+    background-color: #fffaf0;
+    border-radius: 1.5rem;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* 排行榜列表 */
+#leaderboard-list {
+    list-style: none;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+#leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    background: #fdf6f6;
+    margin-bottom: 0.5rem;
+    border-radius: 0.8rem;
+    font-weight: 600;
+}
+
+#leaderboard-list li:nth-child(1) { background: #fff5ba; color: #d4a017; }
+#leaderboard-list li:nth-child(2) { background: #e2f0cb; color: #6b8e23; }
+#leaderboard-list li:nth-child(3) { background: #b5ead7; color: #2e8b57; }
+
+.score-container {
+    margin: 2rem 0;
+}
+
+.score-value {
+    font-size: 3rem;
+    display: block;
+    font-weight: 600;
+    color: #ff9aa2;
+}
+
+#close-leaderboard-btn {
+    background-color: #c5a3ff;
+    box-shadow: 0 4px 15px rgba(197, 163, 255, 0.4);
+}

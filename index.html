@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马卡龙贪吃蛇 - Macaron Snake</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="overlay">
+            <div class="card">
+                <h1>马卡龙贪吃蛇</h1>
+                <p>清新甜美的美味冒险</p>
+                <input type="text" id="username" placeholder="输入你的大名..." maxlength="10">
+                <button id="start-btn">开始游戏</button>
+                <div class="stats-mini">
+                    <span>最高分: <b id="high-score-display">0</b></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="game-over-screen" class="overlay hidden">
+            <div class="card">
+                <h2>游戏结束!</h2>
+                <div class="score-container">
+                    <span class="label">本次得分</span>
+                    <span id="final-score" class="score-value">0</span>
+                </div>
+                <div class="button-group">
+                    <button id="restart-btn">再来一局</button>
+                    <button id="show-leaderboard-btn">排行榜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 排行榜界面 -->
+        <div id="leaderboard-screen" class="overlay hidden">
+            <div class="card">
+                <h2>荣誉榜单</h2>
+                <ul id="leaderboard-list">
+                    <!-- 排行榜内容由 JS 填充 -->
+                </ul>
+                <button id="close-leaderboard-btn">返回菜单</button>
+            </div>
+        </div>
+
+        <!-- 游戏主界面 -->
+        <div class="game-container">
+            <header>
+                <div class="player-info">玩家: <span id="current-player-name">-</span></div>
+                <div class="current-score">分数: <span id="score-display">0</span></div>
+            </header>
+            <canvas id="game-canvas"></canvas>
+            <footer>
+                <p>使用方向键或 WASD 移动控制</p>
+            </footer>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
